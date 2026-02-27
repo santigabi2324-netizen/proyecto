@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Agricultura</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1b5e20, #0d1b2a);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #102a13;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #4caf50;
+        }
+
+        h1 {
+            color: #81c784;
+        }
+
+        .question {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #66bb6a;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🌾 Quiz: Uso de Fertilizantes y Químicos</h1>
+
+        <form id="quizForm">
+
+            <div class="question">
+                <p>1. ¿Para qué se usan principalmente los fertilizantes?</p>
+                <label><input type="radio" name="q1" value="a"> Para dar color a las plantas</label><br>
+                <label><input type="radio" name="q1" value="b"> Para aportar nutrientes al suelo</label><br>
+                <label><input type="radio" name="q1" value="c"> Para espantar animales</label>
+            </div>
+
+            <div class="question">
+                <p>2. ¿Cuál es uno de los nutrientes más importantes para el crecimiento de las plantas?</p>
+                <label><input type="radio" name="q2" value="a"> Nitrógeno</label><br>
+                <label><input type="radio" name="q2" value="b"> Oxígeno puro en polvo</label><br>
+                <label><input type="radio" name="q2" value="c"> Sal común</label>
+            </div>
+
+            <div class="question">
+                <p>3. ¿Qué función cumplen los pesticidas?</p>
+                <label><input type="radio" name="q3" value="a"> Aumentar el tamaño de los frutos</label><br>
+                <label><input type="radio" name="q3" value="b"> Proteger los cultivos de plagas</label><br>
+                <label><input type="radio" name="q3" value="c"> Cambiar el sabor de los alimentos</label>
+            </div>
+
+            <div class="question">
+                <p>4. ¿Qué puede pasar si se usan químicos agrícolas en exceso?</p>
+                <label><input type="radio" name="q4" value="a"> Contaminación del suelo y del agua</label><br>
+                <label><input type="radio" name="q4" value="b"> Las plantas crecen infinitamente</label><br>
+                <label><input type="radio" name="q4" value="c"> No pasa nada</label>
+            </div>
+
+            <div class="question">
+                <p>5. ¿Por qué es importante usar fertilizantes de manera responsable?</p>
+                <label><input type="radio" name="q5" value="a"> Para ahorrar dinero y proteger el ambiente</label><br>
+                <label><input type="radio" name="q5" value="b"> Porque están prohibidos en todo el mundo</label><br>
+                <label><input type="radio" name="q5" value="c"> Solo por estética</label>
+            </div>
+
+            <button type="button" onclick="calcular()">Enviar respuestas</button>
+
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calcular() {
+            let puntaje = 0;
+
+            const respuestas = {
+                q1: "b",
+                q2: "a",
+                q3: "b",
+                q4: "a",
+                q5: "a"
+            };
+
+            for (let pregunta in respuestas) {
+                let seleccion = document.querySelector('input[name="' + pregunta + '"]:checked');
+                if (seleccion && seleccion.value === respuestas[pregunta]) {
+                    puntaje++;
+                }
+            }
+
+            let mensaje = "";
+
+            if (puntaje === 5) {
+                mensaje = "🌱 Excelente. Entiendes muy bien el uso responsable de fertilizantes.";
+            } else if (puntaje >= 3) {
+                mensaje = "🌾 Buen trabajo. Tienes una base clara del tema.";
+            } else {
+                mensaje = "📚 Puedes aprender más sobre agricultura sostenible.";
+            }
+
+            mensaje += " Puntaje: " + puntaje + " / 5";
+
+            document.getElementById("result").innerText = mensaje;
+        }
+    </script>
+
+</body>
+
+</html>
